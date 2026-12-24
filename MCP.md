@@ -131,7 +131,7 @@ its end, where the reason is).
 
 ## Licence
 
-Code: AGPL-3.0-or-later or commercial
+Code: AGPL-3.0-or-later
 ([LICENSING.md](https://github.com/maschinenlesbar-org/bundesrat-cli/blob/main/LICENSING.md)).
 Data: the Bundesrat's Drucksachen and Plenarprotokolle are official works (§ 5 UrhG): reuse them
 unchanged and cite "Quelle: Bundesrat". The rest of bundesrat.de is copyright-protected; the
