@@ -18,8 +18,12 @@ This installs the **`bundesrat-mcp`** command (Node.js 22.12+). Or run the conta
 image, for linux/amd64 and linux/arm64, which needs no Node.js:
 
 ```bash
-docker run -i --rm ghcr.io/maschinenlesbar-org/bundesrat-mcp:latest
+docker run -i --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
+  ghcr.io/maschinenlesbar-org/bundesrat-mcp:latest
 ```
+
+The flags keep the container's file system read-only, drop every Linux capability and rule out
+gaining privileges; the server needs none of them, and every release is smoke-tested that way.
 
 ## Connect a client
 
@@ -30,7 +34,8 @@ The server speaks MCP on stdio by default.
 ```bash
 claude mcp add bundesrat -- bundesrat-mcp
 # or with the image:
-claude mcp add bundesrat -- docker run -i --rm ghcr.io/maschinenlesbar-org/bundesrat-mcp:latest
+claude mcp add bundesrat -- docker run -i --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
+  ghcr.io/maschinenlesbar-org/bundesrat-mcp:latest
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
@@ -53,7 +58,7 @@ claude mcp add --transport http bundesrat http://127.0.0.1:3000/mcp
 ```
 
 In a container, publish the port on loopback only:
-`docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/maschinenlesbar-org/bundesrat-mcp:latest --transport http --host 0.0.0.0 --allowed-hosts localhost,127.0.0.1`.
+`docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:3000:3000 ghcr.io/maschinenlesbar-org/bundesrat-mcp:latest --transport http --host 0.0.0.0 --allowed-hosts localhost,127.0.0.1`.
 
 For scripts and shared configs, pin a release and its digest from the
 [release notes](https://github.com/maschinenlesbar-org/bundesrat-cli/releases) instead of
